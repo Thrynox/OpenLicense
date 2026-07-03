@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenLicense — Plugin Licensing Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <path d="M16 3l11 5v7c0 6.6-4.5 11.4-11 14C9.5 26.4 5 21.6 5 15V8l11-5z"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="16" cy="14" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 17.2V22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">OpenLicense</span>
+          <span class="brand-sub">licensing panel</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-route="overview">
+          <span class="nav-ico">▚</span> Overview
+        </button>
+        <button class="nav-item" data-route="plugins">
+          <span class="nav-ico">◈</span> Plugins
+        </button>
+        <button class="nav-item" data-route="licenses">
+          <span class="nav-ico">⚿</span> Licenses
+        </button>
+        <button class="nav-item" data-route="blacklist">
+          <span class="nav-ico">⦸</span> Blacklist
+        </button>
+        <button class="nav-item" data-route="checker">
+          <span class="nav-ico">⌕</span> License Checker
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-route="integration">
+          <span class="nav-ico">⧉</span> Integration
+        </button>
+        <button class="nav-item" data-route="docs">
+          <span class="nav-ico">❋</span> Documentation
+        </button>
+        <button class="nav-item" data-route="settings">
+          <span class="nav-ico">⚙</span> Settings
+        </button>
+      </nav>
+
+      <div class="conn" id="connStatus">
+        <span class="dot dot-demo"></span>
+        <span id="connText">Demo mode</span>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSub" class="page-sub">Live snapshot of your licensing operation.</p>
+        </div>
+        <div class="topbar-actions" id="topbarActions"></div>
+      </header>
+
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <!-- Modal host -->
+  <div id="modalHost" class="modal-host hidden">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">Title</h3>
+        <button class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
